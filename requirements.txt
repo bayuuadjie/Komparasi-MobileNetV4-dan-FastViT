@@ -1,0 +1,8 @@
+# Pasang torch + torchvision LEBIH DULU (lihat README), lalu:
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+timm==1.0.32            # samakan versinya dengan Colab: di Colab jalankan  import timm; print(timm.__version__)
+grad-cam
+pillow
+numpy

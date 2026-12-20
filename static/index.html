@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CekTapak AI — Klasifikasi Kelayakan Ban Luar Sepeda Motor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'brand-teal': '#0F766E',
+            'brand-navy': '#142241',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'light-primary': '#0F766E',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#CCFBF1',
+            'light-on-primary-container': '#115E59',
+            'light-secondary': '#142241',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#E2E8F0',
+            'light-on-secondary-container': '#142241',
+            'light-tertiary': '#0284C7',
+            'light-on-tertiary': '#131313',
+            'light-tertiary-container': '#E0F2FE',
+            'light-on-tertiary-container': '#075985',
+            'light-error': '#DC2626',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FEE2E2',
+            'light-on-error-container': '#991B1B',
+            'light-background': '#F8FAFC',
+            'light-on-background': '#142241',
+            'light-surface': '#F8FAFC',
+            'light-surface-dim': '#E2E8F0',
+            'light-surface-bright': '#FFFFFF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F1F5F9',
+            'light-surface-container': '#E2E8F0',
+            'light-surface-container-high': '#CBD5E1',
+            'light-surface-container-highest': '#94A3B8',
+            'light-on-surface': '#142241',
+            'light-surface-variant': '#E2E8F0',
+            'light-on-surface-variant': '#475569',
+            'light-outline': '#64748B',
+            'light-outline-variant': '#CBD5E1',
+            'light-inverse-surface': '#142241',
+            'light-inverse-on-surface': '#F8FAFC',
+            'light-inverse-primary': '#5EEAD4',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '32px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Rubik"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '250ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined,
+    .material-symbols-rounded,
+    .material-symbols-sharp,
+    .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .gradcam-legend-bar {
+      background: linear-gradient(90deg, #1d4ed8 0%, #06b6d4 28%, #22c55e 52%, #eab308 76%, #dc2626 100%);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .icon-spin {
+      animation: spin 1s linear infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header id="site-header"
+      class="sticky top-0 z-30 bg-light-surface-bright/95 backdrop-blur border-b border-light-outline-variant">
+      <div
+        class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-gutter-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm sm:gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <a href="#deteksi"
+            class="flex items-center gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+            <div
+              class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">tire_repair</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface leading-tight">CekTapak AI</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Klasifikasi Kelayakan Ban Luar Sepeda
+                Motor</span>
+            </div>
+          </a>
+        </div>
+
+        <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-gutter-xs sm:gap-gutter-sm">
+          <a href="#deteksi" data-nav-link="deteksi" aria-current="page"
+            class="nav-link px-gutter-md py-gutter-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            Deteksi
+          </a>
+          <a href="#panduan-foto" data-nav-link="panduan-foto"
+            class="nav-link px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            Panduan Foto
+          </a>
+          <a href="#tentang-model" data-nav-link="tentang-model"
+            class="nav-link px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            Tentang Model
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main
+      class="flex-1 w-full max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-gutter-xl md:py-section flex flex-col gap-section">
+
+      <!-- Hero & Area Unggah / Input Citra -->
+      <section id="deteksi" class="scroll-mt-32 sm:scroll-mt-24 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Periksa
+            Kelayakan Tapak Ban Motor Secara Instan</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">Unggah atau potret
+            permukaan tapak ban luar sepeda motor untuk mengetahui status kelayakan, skor keyakinan model, dan peta
+            aktivasi Grad-CAM.</p>
+        </div>
+
+        <!-- State Validasi & Error (Sisi Klien & Server) -->
+        <div id="error-banner" role="alert" hidden
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-error-container text-light-on-error-container border border-light-error/30">
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="error-title" class="font-label text-label-lg">Terjadi Kesalahan</span>
+              <span id="error-message" class="font-body text-body-md">Silakan coba kembali.</span>
+            </div>
+          </div>
+          <button id="btn-reselect-error" type="button"
+            class="self-start sm:self-center shrink-0 px-gutter-md py-gutter-sm rounded bg-light-surface-bright text-light-on-error-container border border-light-error/30 font-label text-label-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error">
+            Pilih Ulang Foto
+          </button>
+        </div>
+
+        <!-- Kartu Unggah & Konfigurasi Model -->
+        <article
+          class="bg-light-surface-bright border border-light-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Dropzone, Preview & Camera Input -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <div id="dropzone" role="button" tabindex="0" aria-label="Area unggah foto tapak ban"
+                class="bg-light-surface-container-low border-2 border-dashed border-light-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change flex flex-col items-center justify-center text-center gap-gutter-md cursor-pointer min-h-64">
+
+                <!-- Keadaan Kosong -->
+                <div id="dropzone-empty" class="flex flex-col items-center justify-center gap-gutter-md">
+                  <div
+                    class="w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cloud_upload</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-headline text-title-md text-light-on-surface text-balance">Seret &amp; Lepas Foto
+                      Tapak Ban di Sini</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">atau ketuk area ini untuk memilih
+                      berkas dari perangkat Anda</span>
+                  </div>
+                </div>
+
+                <!-- Preview Gambar Terpilih -->
+                <div id="dropzone-preview" hidden class="w-full flex flex-col items-center gap-gutter-md">
+                  <div
+                    class="relative w-full flex items-center justify-center rounded-md overflow-hidden bg-light-surface-bright border border-light-outline-variant p-gutter-xs">
+                    <img id="preview-img" alt="Pratinjau foto tapak ban yang diunggah"
+                      class="max-h-60 w-auto max-w-full object-contain rounded">
+                  </div>
+                  <div class="w-full flex flex-wrap items-center justify-between gap-gutter-sm text-left">
+                    <div
+                      class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-bright border border-light-outline-variant text-light-on-surface font-mono text-mono-md max-w-full">
+                      <span class="material-symbols-outlined text-body-md text-light-primary shrink-0"
+                        aria-hidden="true">image</span>
+                      <span id="selected-file-name" class="truncate max-w-[200px] sm:max-w-[280px]"></span>
+                    </div>
+                    <div class="flex items-center gap-gutter-sm">
+                      <span id="selected-file-meta"
+                        class="font-mono text-body-sm text-light-on-surface-variant tabular-nums"></span>
+                      <button id="btn-clear-file" type="button"
+                        class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-bright border border-light-outline-variant text-light-error hover:bg-light-error-container/50 font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+                        <span>Hapus</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                class="hidden">
+              <input id="camera-input" type="file" accept="image/*" capture="environment" class="hidden">
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+                <button id="btn-camera" type="button"
+                  class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+                  <span>Ambil Foto Kamera</span>
+                </button>
+                <button id="btn-browse" type="button"
+                  class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-surface-bright text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+                  <span>Pilih Berkas</span>
+                </button>
+              </div>
+
+              <!-- Syarat berkas & tips singkat -->
+              <div
+                class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5"
+                  aria-hidden="true">info</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  Format yang didukung: <strong class="font-medium text-light-on-surface">JPG, PNG, WEBP</strong> (maks.
+                  <span id="max-upload-text" class="tabular-nums font-medium text-light-on-surface">8 MB</span>).
+                  Pastikan area alur utama dan indikator keausan ban (<strong
+                    class="font-medium text-light-on-surface">TWI</strong>) terlihat jelas tanpa pantulan cahaya
+                  berlebih.
+                </p>
+              </div>
+            </div>
+
+            <!-- Kontrol Model, Grad-CAM & Tombol Analisis -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <!-- Pilihan Model -->
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface">Pilih Arsitektur Model</span>
+                  <span id="server-status-badge"
+                    class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-body-sm">
+                    Memuat...
+                  </span>
+                </div>
+                <div id="model-options" role="radiogroup" aria-label="Pilihan Model Klasifikasi"
+                  class="grid grid-cols-1 gap-gutter-sm">
+                  <button type="button" role="radio" aria-checked="true" data-model="MobileNetV4"
+                    class="model-option flex items-center justify-between p-gutter-md rounded-md border border-light-primary bg-light-primary-container/40 text-left transition-colors duration-state-change ease-state-change">
+                    <span class="flex flex-col">
+                      <span class="font-label text-label-lg text-light-on-surface">MobileNetV4</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Cepat &amp; ringan untuk
+                        perangkat seluler</span>
+                    </span>
+                    <span class="material-symbols-outlined text-title-md text-light-primary model-check"
+                      aria-hidden="true">check_circle</span>
+                  </button>
+
+                  <button type="button" role="radio" aria-checked="false" data-model="FastViT"
+                    class="model-option flex items-center justify-between p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-bright text-left hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <span class="flex flex-col">
+                      <span class="font-label text-label-lg text-light-on-surface">FastViT</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Hybrid Vision Transformer
+                        berpresisi tinggi</span>
+                    </span>
+                    <span class="material-symbols-outlined text-title-md text-light-outline model-check"
+                      aria-hidden="true">radio_button_unchecked</span>
+                  </button>
+
+                  <button type="button" role="radio" aria-checked="false" data-model="all"
+                    class="model-option flex items-center justify-between p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-bright text-left hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <span class="flex flex-col">
+                      <span class="font-label text-label-lg text-light-on-surface">Bandingkan Keduanya</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">Evaluasi paralel seluruh
+                        model</span>
+                    </span>
+                    <span class="material-symbols-outlined text-title-md text-light-outline model-check"
+                      aria-hidden="true">radio_button_unchecked</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Toggle Grad-CAM -->
+              <div
+                class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                <label for="gradcam-switch" class="flex flex-col gap-gutter-xs cursor-pointer">
+                  <span id="toggle-gradcam-label" class="font-label text-label-lg text-light-on-surface">Visualisasi
+                    Grad-CAM</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" id="toggle-gradcam-desc">Tampilkan
+                    overlay heatmap area fokus model.</span>
+                </label>
+                <button id="gradcam-switch" type="button" role="switch" aria-checked="true"
+                  aria-labelledby="toggle-gradcam-label" aria-describedby="toggle-gradcam-desc"
+                  class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                  <span id="gradcam-thumb"
+                    class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-light-on-primary shadow-sm transition-transform duration-state-change ease-state-change"></span>
+                </button>
+              </div>
+
+              <!-- Tombol Aksi Utama -->
+              <button id="btn-analyze" type="button" disabled
+                class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-all duration-state-change ease-state-change disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100">
+                <span id="analyze-icon" class="material-symbols-outlined text-title-md"
+                  aria-hidden="true">biotech</span>
+                <span id="analyze-label">Analisis Kondisi Ban</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Panel Hasil Klasifikasi (Tersembunyi hingga ada hasil dari gambar yang diunggah) -->
+      <section id="hasil-klasifikasi" aria-live="polite" hidden
+        class="scroll-mt-32 sm:scroll-mt-24 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-light-on-surface">Hasil Klasifikasi</h2>
+            <p id="result-file-meta" class="font-mono text-body-sm text-light-on-surface-variant"></p>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span id="session-label" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums"></span>
+            <button id="btn-reset" type="button"
+              class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-bright text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+              <span>Unggah Foto Lain</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Kesepakatan (muncul saat membandingkan > 1 model) -->
+        <div id="comparison-summary" hidden
+          class="flex items-start gap-gutter-md p-gutter-md rounded-md border text-pretty"></div>
+
+        <!-- Wadah Dinamis Kartu Hasil -->
+        <div id="results-container" class="flex flex-col gap-gutter-xl"></div>
+      </section>
+
+      <!-- Bagian Panduan Pengambilan Foto -->
+      <section id="panduan-foto" class="scroll-mt-32 sm:scroll-mt-24 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">Panduan Pengambilan Foto</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">Ikuti empat langkah ringkas berikut agar model
+            dapat membaca alur tapak dan indikator TWI secara optimal.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article
+            class="h-full bg-light-surface-bright border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div
+              class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">straighten</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-md text-light-on-surface">Jarak Ideal 15–25 cm</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Ambil gambar cukup dekat
+                hingga lebar tapak ban mengisi sebagian besar bingkai foto.</p>
+            </div>
+          </article>
+
+          <article
+            class="h-full bg-light-surface-bright border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div
+              class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">wb_sunny</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-md text-light-on-surface">Pencahayaan Merata</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Hindari bayangan gelap di
+                dalam alur ban atau kilau lampu kilat yang menyilaukan.</p>
+            </div>
+          </article>
+
+          <article
+            class="h-full bg-light-surface-bright border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div
+              class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">center_focus_strong</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-md text-light-on-surface">Tegak Lurus ke TWI</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Arahkan kamera tegak lurus
+                menghadap permukaan tapak ban dan tonjolan TWI.</p>
+            </div>
+          </article>
+
+          <article
+            class="h-full bg-light-surface-bright border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div
+              class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">motion_photos_off</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-md text-light-on-surface">Hindari Foto Buram</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Tahan posisi ponsel tetap
+                stabil saat memotret agar tekstur karet dan alur terlihat tajam.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Tentang Model (Ringkas) -->
+      <section id="tentang-model"
+        class="scroll-mt-32 sm:scroll-mt-24 bg-light-surface-bright border border-light-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Tentang Model &amp; Interpretabilitas</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+          Sistem ini membandingkan arsitektur konvolusional modern <strong
+            class="font-medium text-light-on-surface">MobileNetV4-Conv-Medium</strong> dan Vision Transformer hibrida
+          <strong class="font-medium text-light-on-surface">FastViT-T12</strong> untuk mengklasifikasikan kondisi tapak
+          ban motor menjadi <strong class="font-medium text-light-on-surface">Layak</strong> atau <strong
+            class="font-medium text-light-on-surface">Ganti</strong>. Metode <strong
+            class="font-medium text-light-on-surface">Grad-CAM</strong> digunakan untuk memvisualisasikan area piksel
+          yang paling berkontribusi terhadap keputusan model.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-bright border-t border-light-outline-variant mt-auto">
+      <div
+        class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl py-gutter-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-label-lg text-light-on-surface">CekTapak AI</span>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Aplikasi ini merupakan hasil penelitian tugas akhir/skripsi menggunakan MobileNetV4-Conv-Medium,
+            FastViT-T12, dan Grad-CAM.
+          </p>
+        </div>
+        <span class="font-mono text-body-sm text-light-outline shrink-0">v1.0 · Deep Learning Utility</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var fileInput = document.getElementById('file-input');
+      var cameraInput = document.getElementById('camera-input');
+      var dropzone = document.getElementById('dropzone');
+      var dropzoneEmpty = document.getElementById('dropzone-empty');
+      var dropzonePreview = document.getElementById('dropzone-preview');
+      var previewImg = document.getElementById('preview-img');
+      var selectedFileName = document.getElementById('selected-file-name');
+      var selectedFileMeta = document.getElementById('selected-file-meta');
+      var btnClearFile = document.getElementById('btn-clear-file');
+      var btnCamera = document.getElementById('btn-camera');
+      var btnBrowse = document.getElementById('btn-browse');
+      var btnAnalyze = document.getElementById('btn-analyze');
+      var analyzeIcon = document.getElementById('analyze-icon');
+      var analyzeLabel = document.getElementById('analyze-label');
+      var btnReset = document.getElementById('btn-reset');
+      var btnReselectError = document.getElementById('btn-reselect-error');
+      var errorBanner = document.getElementById('error-banner');
+      var errorTitle = document.getElementById('error-title');
+      var errorMessage = document.getElementById('error-message');
+      var maxUploadText = document.getElementById('max-upload-text');
+      var serverStatusBadge = document.getElementById('server-status-badge');
+      var modelOptionsContainer = document.getElementById('model-options');
+      var gradcamSwitch = document.getElementById('gradcam-switch');
+      var gradcamThumb = document.getElementById('gradcam-thumb');
+      var hasilSection = document.getElementById('hasil-klasifikasi');
+      var resultFileMeta = document.getElementById('result-file-meta');
+      var sessionLabel = document.getElementById('session-label');
+      var comparisonSummary = document.getElementById('comparison-summary');
+      var resultsContainer = document.getElementById('results-container');
+      var navLinks = document.querySelectorAll('.nav-link');
+
+      var selectedFile = null;
+      var previewObjectUrl = null;
+      var selectedModel = 'MobileNetV4';
+      var gradcamEnabled = true;
+      var lastGradcamRequested = false;
+      var maxUploadMb = 8;
+      var lowConfThreshold = 0.70;
+      var modelMetaMap = {};
+      var sessionCount = 0;
+
+      // ------------------------------------------------------------- UTILITAS
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      function showError(title, msg) {
+        errorTitle.textContent = title;
+        errorMessage.textContent = msg;
+        errorBanner.hidden = false;
+        errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function hideError() {
+        errorBanner.hidden = true;
+      }
+
+      function revokePreviewUrl() {
+        if (previewObjectUrl) {
+          URL.revokeObjectURL(previewObjectUrl);
+          previewObjectUrl = null;
+        }
+      }
+
+      function updateAnalyzeButtonState() {
+        btnAnalyze.disabled = !selectedFile;
+      }
+
+      // ------------------------------------------------------------- NAVBAR
+      function setActiveNav(id) {
+        navLinks.forEach(function (link) {
+          var isActive = link.getAttribute('data-nav-link') === id;
+          if (isActive) {
+            link.setAttribute('aria-current', 'page');
+            link.className = 'nav-link px-gutter-md py-gutter-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm transition-colors duration-state-change ease-state-change whitespace-nowrap';
+          } else {
+            link.removeAttribute('aria-current');
+            link.className = 'nav-link px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change ease-state-change whitespace-nowrap';
+          }
+        });
+      }
+
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setActiveNav(link.getAttribute('data-nav-link'));
+        });
+      });
+
+      var navSectionIds = ['deteksi', 'panduan-foto', 'tentang-model'];
+      function updateNavOnScroll() {
+        var header = document.getElementById('site-header');
+        var offset = (header ? header.offsetHeight : 72) + 48;
+        var scrollPos = window.scrollY + offset;
+
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          setActiveNav('tentang-model');
+          return;
+        }
+
+        var current = 'deteksi';
+        for (var i = 0; i < navSectionIds.length; i++) {
+          var sec = document.getElementById(navSectionIds[i]);
+          if (sec && sec.offsetTop <= scrollPos) {
+            current = navSectionIds[i];
+          }
+        }
+        setActiveNav(current);
+      }
+
+      var scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(function () {
+            updateNavOnScroll();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateNavOnScroll();
+
+      // ------------------------------------------------------------- MODEL OPTIONS
+      function bindModelButtons() {
+        var buttons = modelOptionsContainer.querySelectorAll('.model-option');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedModel = btn.getAttribute('data-model');
+            buttons.forEach(function (b) {
+              var active = b === btn;
+              b.setAttribute('aria-checked', active ? 'true' : 'false');
+              b.className = active
+                ? 'model-option flex items-center justify-between p-gutter-md rounded-md border border-light-primary bg-light-primary-container/40 text-left transition-colors duration-state-change ease-state-change'
+                : 'model-option flex items-center justify-between p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-bright text-left hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+              var checkIcon = b.querySelector('.model-check');
+              if (checkIcon) {
+                checkIcon.textContent = active ? 'check_circle' : 'radio_button_unchecked';
+                checkIcon.className = active
+                  ? 'material-symbols-outlined text-title-md text-light-primary model-check'
+                  : 'material-symbols-outlined text-title-md text-light-outline model-check';
+              }
+            });
+          });
+        });
+      }
+
+      function renderModelOptions(models) {
+        modelMetaMap = {};
+        if (!models || !models.length) {
+          modelOptionsContainer.innerHTML =
+            '<div class="p-gutter-md rounded-md bg-warning-container text-on-warning-container border border-warning/30 font-body text-body-sm">' +
+            'Belum ada berkas model <code>.pth</code> di folder <code>models/</code>.' +
+            '</div>';
+          return;
+        }
+
+        var availableIds = models.map(function (m) {
+          modelMetaMap[m.id] = m;
+          return m.id;
+        });
+        if (selectedModel !== 'all' && availableIds.indexOf(selectedModel) === -1) {
+          selectedModel = availableIds[0];
+        }
+
+        var html = '';
+        models.forEach(function (m) {
+          var isSelected = selectedModel === m.id;
+          var archLower = (m.arch || '').toLowerCase();
+          var desc = archLower.indexOf('mobilenet') !== -1
+            ? 'Cepat & ringan'
+            : archLower.indexOf('fastvit') !== -1
+              ? 'Hybrid Vision Transformer'
+              : (m.arch || 'Model klasifikasi');
+          if (m.params_m != null) desc += ' · ' + m.params_m + ' M parameter';
+          if (m.img_size) desc += ' · ' + m.img_size + '×' + m.img_size;
+
+          html +=
+            '<button type="button" role="radio" aria-checked="' + (isSelected ? 'true' : 'false') + '" data-model="' + escapeHtml(m.id) + '" ' +
+            'class="model-option flex items-center justify-between p-gutter-md rounded-md border ' +
+            (isSelected ? 'border-light-primary bg-light-primary-container/40' : 'border-light-outline-variant bg-light-surface-bright hover:bg-light-surface-container-low') +
+            ' text-left transition-colors duration-state-change ease-state-change">' +
+            '<span class="flex flex-col">' +
+            '<span class="font-label text-label-lg text-light-on-surface">' + escapeHtml(m.id) + '</span>' +
+            '<span class="font-body text-body-sm text-light-on-surface-variant">' + escapeHtml(desc) + '</span>' +
+            '</span>' +
+            '<span class="material-symbols-outlined text-title-md ' + (isSelected ? 'text-light-primary' : 'text-light-outline') + ' model-check" aria-hidden="true">' +
+            (isSelected ? 'check_circle' : 'radio_button_unchecked') + '</span>' +
+            '</button>';
+        });
+
+        if (models.length >= 2) {
+          var allSelected = selectedModel === 'all';
+          html +=
+            '<button type="button" role="radio" aria-checked="' + (allSelected ? 'true' : 'false') + '" data-model="all" ' +
+            'class="model-option flex items-center justify-between p-gutter-md rounded-md border ' +
+            (allSelected ? 'border-light-primary bg-light-primary-container/40' : 'border-light-outline-variant bg-light-surface-bright hover:bg-light-surface-container-low') +
+            ' text-left transition-colors duration-state-change ease-state-change">' +
+            '<span class="flex flex-col">' +
+            '<span class="font-label text-label-lg text-light-on-surface">Bandingkan ' + (models.length === 2 ? 'Keduanya' : 'Semua Model') + '</span>' +
+            '<span class="font-body text-body-sm text-light-on-surface-variant">Evaluasi paralel ' + escapeHtml(availableIds.join(' & ')) + '</span>' +
+            '</span>' +
+            '<span class="material-symbols-outlined text-title-md ' + (allSelected ? 'text-light-primary' : 'text-light-outline') + ' model-check" aria-hidden="true">' +
+            (allSelected ? 'check_circle' : 'radio_button_unchecked') + '</span>' +
+            '</button>';
+        }
+
+        modelOptionsContainer.innerHTML = html;
+        bindModelButtons();
+      }
+
+      bindModelButtons();
+
+      function loadHealth() {
+        fetch('/api/health')
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (typeof data.max_upload_mb === 'number' && data.max_upload_mb > 0) {
+              maxUploadMb = data.max_upload_mb;
+              maxUploadText.textContent = maxUploadMb + ' MB';
+            }
+            if (typeof data.low_conf === 'number') {
+              lowConfThreshold = data.low_conf;
+            }
+            if (data.status === 'ok') {
+              serverStatusBadge.textContent = 'Siap (' + String(data.device || 'cpu').toUpperCase() + ')';
+              serverStatusBadge.className = 'inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-body-sm';
+            } else {
+              serverStatusBadge.textContent = 'Tanpa model';
+              serverStatusBadge.className = 'inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-body-sm';
+            }
+            renderModelOptions(data.models || []);
+          })
+          .catch(function () {
+            serverStatusBadge.textContent = 'Offline';
+            serverStatusBadge.className = 'inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-mono text-body-sm';
+          });
+      }
+
+      loadHealth();
+
+      // ------------------------------------------------------------- UPLOAD & PREVIEW
+      function clearSelectedFile() {
+        selectedFile = null;
+        fileInput.value = '';
+        cameraInput.value = '';
+        revokePreviewUrl();
+        previewImg.removeAttribute('src');
+        selectedFileName.textContent = '';
+        selectedFileMeta.textContent = '';
+        dropzonePreview.hidden = true;
+        dropzoneEmpty.hidden = false;
+        updateAnalyzeButtonState();
+      }
+
+      function normalizeMime(file) {
+        if (file.type === 'image/jpeg' || file.type === 'image/png' || file.type === 'image/webp') {
+          return file.type;
+        }
+        var ext = (file.name.split('.').pop() || '').toLowerCase();
+        if (ext === 'jpg' || ext === 'jpeg') return 'image/jpeg';
+        if (ext === 'png') return 'image/png';
+        if (ext === 'webp') return 'image/webp';
+        return '';
+      }
+
+      function handleFile(file) {
+        if (!file) return;
+        hideError();
+        var allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+        var allowedExt = ['jpg', 'jpeg', 'png', 'webp'];
+        var ext = (file.name.split('.').pop() || '').toLowerCase();
+        var mimeOk = file.type ? allowed.indexOf(file.type) !== -1 : allowedExt.indexOf(ext) !== -1;
+
+        if (!mimeOk) {
+          clearSelectedFile();
+          showError('Format Berkas Tidak Didukung (HTTP 415)',
+            'Berkas "' + file.name + '" bukan JPG, PNG, atau WEBP. Silakan pilih berkas gambar yang sesuai.');
+          return;
+        }
+        if (file.size === 0) {
+          clearSelectedFile();
+          showError('Berkas Kosong atau Rusak (HTTP 400)',
+            'Berkas tidak memiliki data atau tidak dapat dibaca. Pastikan foto tidak rusak dan coba unggah kembali.');
+          return;
+        }
+        if (file.size > maxUploadMb * 1024 * 1024) {
+          clearSelectedFile();
+          showError('Ukuran Berkas Terlalu Besar (HTTP 413)',
+            'Ukuran berkas (' + formatBytes(file.size) + ') melebihi batas maksimal ' + maxUploadMb + ' MB.');
+          return;
+        }
+
+        selectedFile = file;
+        selectedFileName.textContent = file.name;
+        selectedFileMeta.textContent = formatBytes(file.size);
+
+        revokePreviewUrl();
+        previewObjectUrl = URL.createObjectURL(file);
+        previewImg.onload = function () {
+          if (previewImg.naturalWidth && previewImg.naturalHeight) {
+            selectedFileMeta.textContent = formatBytes(file.size) + ' · ' + previewImg.naturalWidth + '×' + previewImg.naturalHeight + ' px';
+          }
+        };
+        previewImg.onerror = function () {
+          clearSelectedFile();
+          showError('Berkas Bukan Citra yang Valid (HTTP 400)',
+            'Gambar gagal ditampilkan. Pastikan berkas tidak rusak dan berformat JPG, PNG, atau WEBP.');
+        };
+        previewImg.src = previewObjectUrl;
+        dropzoneEmpty.hidden = true;
+        dropzonePreview.hidden = false;
+        updateAnalyzeButtonState();
+      }
+
+      dropzone.addEventListener('click', function (e) {
+        if (e.target.closest('#btn-clear-file')) return;
+        fileInput.click();
+      });
+      dropzone.addEventListener('keydown', function (e) {
+        if (e.target.closest('#btn-clear-file')) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      function setDragState(active) {
+        dropzone.classList.toggle('border-light-primary', active);
+        dropzone.classList.toggle('bg-light-primary-container/20', active);
+        dropzone.classList.toggle('border-light-outline-variant', !active);
+        dropzone.classList.toggle('bg-light-surface-container-low', !active);
+      }
+
+      dropzone.addEventListener('dragenter', function (e) {
+        e.preventDefault();
+        setDragState(true);
+      });
+      dropzone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        setDragState(true);
+      });
+      dropzone.addEventListener('dragleave', function (e) {
+        if (!dropzone.contains(e.relatedTarget)) {
+          setDragState(false);
+        }
+      });
+      dropzone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        setDragState(false);
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      btnClearFile.addEventListener('click', function (e) {
+        e.stopPropagation();
+        hideError();
+        clearSelectedFile();
+      });
+
+      btnBrowse.addEventListener('click', function () { fileInput.click(); });
+      btnCamera.addEventListener('click', function () { cameraInput.click(); });
+      btnReselectError.addEventListener('click', function () {
+        hideError();
+        fileInput.click();
+      });
+
+      fileInput.addEventListener('change', function () {
+        if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]);
+      });
+      cameraInput.addEventListener('change', function () {
+        if (cameraInput.files && cameraInput.files[0]) handleFile(cameraInput.files[0]);
+      });
+
+      // ------------------------------------------------------------- TOGGLE GRAD-CAM
+      function syncGradcamVisibilityInResults() {
+        var showCam = gradcamEnabled && lastGradcamRequested;
+        var panels = resultsContainer.querySelectorAll('.gradcam-panel');
+        var legends = resultsContainer.querySelectorAll('.gradcam-legend');
+        var grids = resultsContainer.querySelectorAll('.visual-grid');
+        var tabs = resultsContainer.querySelectorAll('.mobile-tab-bar');
+        var hints = resultsContainer.querySelectorAll('.gradcam-rerun-hint');
+
+        panels.forEach(function (el) { el.hidden = !showCam; });
+        legends.forEach(function (el) {
+          el.hidden = !(showCam && el.getAttribute('data-has-cam') === 'true');
+        });
+        tabs.forEach(function (el) {
+          el.hidden = !showCam;
+        });
+        grids.forEach(function (el) {
+          el.classList.toggle('sm:grid-cols-2', showCam);
+        });
+        hints.forEach(function (el) {
+          el.hidden = !(gradcamEnabled && !lastGradcamRequested);
+        });
+        if (!showCam) {
+          resultsContainer.querySelectorAll('.panel-original').forEach(function (p) {
+            p.classList.remove('hidden');
+          });
+        }
+      }
+
+      gradcamSwitch.addEventListener('click', function () {
+        gradcamEnabled = !gradcamEnabled;
+        gradcamSwitch.setAttribute('aria-checked', gradcamEnabled ? 'true' : 'false');
+        if (gradcamEnabled) {
+          gradcamSwitch.classList.remove('bg-light-surface-container-high');
+          gradcamSwitch.classList.add('bg-light-primary');
+          gradcamThumb.classList.remove('translate-x-0', 'bg-light-surface-bright');
+          gradcamThumb.classList.add('translate-x-5', 'bg-light-on-primary');
+        } else {
+          gradcamSwitch.classList.remove('bg-light-primary');
+          gradcamSwitch.classList.add('bg-light-surface-container-high');
+          gradcamThumb.classList.remove('translate-x-5', 'bg-light-on-primary');
+          gradcamThumb.classList.add('translate-x-0', 'bg-light-surface-bright');
+        }
+        if (!hasilSection.hidden) {
+          syncGradcamVisibilityInResults();
+        }
+      });
+
+      // ------------------------------------------------------------- RENDER HASIL
+      function buildResultCard(res, filename) {
+        var labelLower = String(res.label || '').toLowerCase();
+        var isLayak = labelLower === 'layak';
+        var isGanti = labelLower === 'ganti';
+        var confPct = (Number(res.confidence || 0) * 100);
+        var confStr = confPct.toFixed(1) + '%';
+        var confRound = Math.round(confPct);
+        var thresholdPct = Math.round(lowConfThreshold * 100);
+        var imgSize = (modelMetaMap[res.model] && modelMetaMap[res.model].img_size) || 256;
+
+        var badgeClass = isLayak
+          ? 'bg-success-container text-on-success-container border border-success/30'
+          : isGanti
+            ? 'bg-light-error-container text-light-on-error-container border border-light-error/30'
+            : 'bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant';
+        var badgeIcon = isLayak ? 'check_circle' : isGanti ? 'dangerous' : 'help';
+
+        var barColor = res.uncertain
+          ? 'bg-warning'
+          : isLayak
+            ? 'bg-success'
+            : isGanti
+              ? 'bg-light-error'
+              : 'bg-light-primary';
+        var confTextColor = res.uncertain
+          ? 'text-warning'
+          : isLayak
+            ? 'text-success'
+            : isGanti
+              ? 'text-light-error'
+              : 'text-light-primary';
+
+        // Probabilitas tiap kelas
+        var probsHtml = '';
+        if (res.probs && typeof res.probs === 'object') {
+          var entries = Object.keys(res.probs).map(function (k) {
+            return { key: k, val: Number(res.probs[k] || 0) };
+          }).sort(function (a, b) { return b.val - a.val; });
+
+          probsHtml = '<div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">' +
+            entries.map(function (e) {
+              var kLower = e.key.toLowerCase();
+              var pillClass = kLower === 'layak'
+                ? 'bg-success-container/60 text-on-success-container'
+                : kLower === 'ganti'
+                  ? 'bg-light-error-container/60 text-light-on-error-container'
+                  : 'bg-light-surface-container text-light-on-surface';
+              return '<span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded font-mono text-body-sm tabular-nums ' + pillClass + '">' +
+                escapeHtml(e.key.toUpperCase()) + ': ' + (e.val * 100).toFixed(1) + '%</span>';
+            }).join('') +
+            '</div>';
+        }
+
+        // Grad-CAM section
+        var showDual = gradcamEnabled && lastGradcamRequested;
+        var hasCamImg = Boolean(res.gradcam);
+        var downloadName = 'gradcam_' + String(res.model || 'model').replace(/[^a-zA-Z0-9_-]/g, '_') + '_' +
+          String(filename || 'ban').replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_') + '.jpg';
+
+        var camPanelInner = hasCamImg
+          ? '<img src="' + escapeHtml(res.gradcam) + '" alt="Visualisasi heatmap Grad-CAM pada tapak ban menggunakan ' + escapeHtml(res.model) + '" class="w-full h-64 object-contain bg-light-surface-bright rounded border border-light-outline-variant">'
+          : '<div class="w-full h-64 flex flex-col items-center justify-center gap-gutter-xs rounded border border-dashed border-light-outline-variant bg-light-surface-bright text-center p-gutter-md">' +
+            '<span class="material-symbols-outlined text-headline-md text-light-outline" aria-hidden="true">visibility_off</span>' +
+            '<span class="font-body text-body-sm text-light-on-surface-variant">' +
+            (lastGradcamRequested ? 'Grad-CAM gagal dibuat untuk model ini.' : 'Visualisasi Grad-CAM dinonaktifkan saat analisis.') +
+            '</span></div>';
+
+        var downloadBtn = hasCamImg
+          ? '<a href="' + escapeHtml(res.gradcam) + '" download="' + escapeHtml(downloadName) + '" ' +
+            'class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-sm">' +
+            '<span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>' +
+            '<span>Unduh</span></a>'
+          : '';
+
+        var card = document.createElement('article');
+        card.className = 'bg-light-surface-bright border border-light-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-xl';
+        card.innerHTML =
+          '<!-- Baris Atas: Badge Status + Skor Keyakinan -->' +
+          '<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start pb-gutter-lg border-b border-light-outline-variant">' +
+            '<div class="md:col-span-5 flex flex-col gap-gutter-sm">' +
+              '<span class="font-label text-label-sm text-light-on-surface-variant uppercase">Status Kelayakan · ' + escapeHtml(res.model) + '</span>' +
+              '<div class="flex items-center gap-gutter-md">' +
+                '<span role="status" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full font-headline ' + badgeClass + '">' +
+                  '<span class="material-symbols-outlined text-headline-md" aria-hidden="true">' + badgeIcon + '</span>' +
+                  '<span class="text-headline-md">' + escapeHtml(String(res.label || '').toUpperCase()) + '</span>' +
+                '</span>' +
+              '</div>' +
+              '<p class="font-body text-body-sm text-light-on-surface-variant text-pretty">' + escapeHtml(res.advice || '') + '</p>' +
+            '</div>' +
+
+            '<div class="md:col-span-7 flex flex-col gap-gutter-sm">' +
+              '<div class="flex items-baseline justify-between gap-gutter-md">' +
+                '<span class="font-label text-label-lg text-light-on-surface">Skor Keyakinan Model</span>' +
+                '<span class="font-mono text-headline-lg tabular-nums ' + confTextColor + '">' + confStr + '</span>' +
+              '</div>' +
+              '<div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="' + confRound + '" aria-valuemin="0" aria-valuemax="100" aria-label="Skor Keyakinan Model ' + escapeHtml(res.model) + '">' +
+                '<div class="h-full rounded-full transition-all duration-surface-enter ease-surface-enter ' + barColor + '" style="width: ' + Math.min(100, Math.max(0, confPct)).toFixed(1) + '%;"></div>' +
+              '</div>' +
+              '<div class="flex items-center justify-between font-mono text-body-sm text-light-on-surface-variant tabular-nums">' +
+                '<span>0%</span>' +
+                '<span>Ambang batas ragu: ' + thresholdPct + '%</span>' +
+                '<span>100%</span>' +
+              '</div>' +
+              probsHtml +
+            '</div>' +
+          '</div>' +
+
+          (res.uncertain
+            ? '<div role="alert" class="flex items-start gap-gutter-md p-gutter-lg rounded-md bg-warning-container text-on-warning-container border border-warning/30">' +
+                '<span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">warning</span>' +
+                '<span class="font-body text-body-md text-pretty">' +
+                  'Keyakinan model rendah (&lt; ' + thresholdPct + '%). Hasil ini bersifat ragu-ragu, disarankan pemeriksaan fisik manual atau ambil ulang foto dengan pencahayaan lebih baik.' +
+                '</span>' +
+              '</div>'
+            : '') +
+
+          '<!-- Perbandingan Visual Citra -->' +
+          '<div class="flex flex-col gap-gutter-md">' +
+            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">' +
+              '<div class="flex flex-col">' +
+                '<h3 class="font-headline text-title-md text-light-on-surface">Perbandingan Visual &amp; Interpretabilitas Grad-CAM</h3>' +
+                '<p class="font-body text-body-sm text-light-on-surface-variant">Area berwarna hangat menunjukkan bagian tapak ban yang paling memengaruhi prediksi model.</p>' +
+              '</div>' +
+              '<div class="mobile-tab-bar inline-flex sm:hidden rounded bg-light-surface-container-low p-gutter-xs border border-light-outline-variant self-start"' + (showDual ? '' : ' hidden') + '>' +
+                '<button type="button" data-view-tab="side" aria-pressed="true" class="view-tab-btn px-gutter-md py-gutter-xs rounded bg-light-surface-bright text-light-on-surface font-label text-label-sm shadow-sm">Berdampingan</button>' +
+                '<button type="button" data-view-tab="gradcam" aria-pressed="false" class="view-tab-btn px-gutter-md py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm">Grad-CAM</button>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="gradcam-rerun-hint p-gutter-md rounded-md bg-light-tertiary-container text-light-on-tertiary-container border border-light-tertiary/30 font-body text-body-sm"' + (gradcamEnabled && !lastGradcamRequested ? '' : ' hidden') + '>' +
+              'Grad-CAM tidak dibuat pada analisis sebelumnya. Klik <strong>Analisis Kondisi Ban</strong> lagi untuk menghasilkan overlay heatmap.' +
+            '</div>' +
+
+            '<div class="visual-grid grid grid-cols-1 ' + (showDual ? 'sm:grid-cols-2' : '') + ' gap-gutter-lg">' +
+              '<figure class="panel-original flex sm:flex flex-col gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md">' +
+                '<figcaption class="flex items-center justify-between gap-gutter-sm">' +
+                  '<span class="font-label text-label-sm text-light-on-surface">Foto Asli (Praproses)</span>' +
+                  '<span class="font-mono text-body-sm text-light-on-surface-variant">Input ' + imgSize + '×' + imgSize + '</span>' +
+                '</figcaption>' +
+                '<img src="' + escapeHtml(res.input_image || '') + '" alt="Foto asli permukaan tapak ban setelah praproses ' + imgSize + '×' + imgSize + '" class="w-full h-64 object-contain bg-light-surface-bright rounded border border-light-outline-variant">' +
+              '</figure>' +
+
+              '<figure class="gradcam-panel flex flex-col gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md"' + (showDual ? '' : ' hidden') + '>' +
+                '<figcaption class="flex items-center justify-between gap-gutter-sm">' +
+                  '<span class="font-label text-label-sm text-light-on-surface">Overlay Grad-CAM</span>' +
+                  '<span class="flex items-center gap-gutter-sm">' +
+                    '<span class="font-mono text-body-sm text-light-primary">Aktivasi Alur/TWI</span>' +
+                    downloadBtn +
+                  '</span>' +
+                '</figcaption>' +
+                camPanelInner +
+              '</figure>' +
+            '</div>' +
+
+            '<div class="gradcam-legend flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant" data-has-cam="' + (hasCamImg ? 'true' : 'false') + '"' + (showDual && hasCamImg ? '' : ' hidden') + '>' +
+              '<span class="font-label text-label-sm text-light-on-surface">Skala Aktivasi Grad-CAM</span>' +
+              '<div class="flex items-center gap-gutter-md flex-1 max-w-md">' +
+                '<span class="font-body text-body-sm text-light-on-surface-variant shrink-0">Rendah</span>' +
+                '<div class="h-2.5 flex-1 rounded-full gradcam-legend-bar" role="img" aria-label="Gradasi warna aktivasi dari biru rendah ke merah tinggi"></div>' +
+                '<span class="font-body text-body-sm text-light-on-surface-variant shrink-0">Tinggi</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<!-- Metadata Inferensi -->' +
+          '<footer class="pt-gutter-lg border-t border-light-outline-variant flex flex-wrap items-center gap-x-gutter-xl gap-y-gutter-sm">' +
+            '<div class="flex items-center gap-gutter-xs">' +
+              '<span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">memory</span>' +
+              '<span class="font-body text-body-sm text-light-on-surface-variant">Model:</span>' +
+              '<span class="font-mono text-mono-md text-light-on-surface">' + escapeHtml(res.model) + '</span>' +
+              '<span class="font-mono text-body-sm text-light-on-surface-variant">(' + escapeHtml(res.params_m) + 'M param)</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-xs">' +
+              '<span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">timer</span>' +
+              '<span class="font-body text-body-sm text-light-on-surface-variant">Inferensi:</span>' +
+              '<span class="font-mono text-mono-md text-light-on-surface tabular-nums">' + escapeHtml(res.inference_ms) + ' ms</span>' +
+            '</div>' +
+            (res.gradcam_ms != null
+              ? '<div class="flex items-center gap-gutter-xs">' +
+                  '<span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">gradient</span>' +
+                  '<span class="font-body text-body-sm text-light-on-surface-variant">Grad-CAM:</span>' +
+                  '<span class="font-mono text-mono-md text-light-on-surface tabular-nums">' + escapeHtml(res.gradcam_ms) + ' ms</span>' +
+                '</div>'
+              : '') +
+          '</footer>';
+
+        // Tab mobile per kartu
+        var tabButtons = card.querySelectorAll('.view-tab-btn');
+        var panelOrig = card.querySelector('.panel-original');
+        tabButtons.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var mode = tab.getAttribute('data-view-tab');
+            tabButtons.forEach(function (t) {
+              var active = t === tab;
+              t.setAttribute('aria-pressed', active ? 'true' : 'false');
+              t.className = active
+                ? 'view-tab-btn px-gutter-md py-gutter-xs rounded bg-light-surface-bright text-light-on-surface font-label text-label-sm shadow-sm'
+                : 'view-tab-btn px-gutter-md py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm';
+            });
+            if (panelOrig) {
+              panelOrig.classList.toggle('hidden', mode === 'gradcam');
+            }
+          });
+        });
+
+        return card;
+      }
+
+      function renderResults(data) {
+        sessionCount += 1;
+        sessionLabel.textContent = 'Sesi #' + sessionCount;
+        resultFileMeta.textContent = (data.filename || 'gambar') + ' · ' + data.width + '×' + data.height + ' px';
+
+        resultsContainer.innerHTML = '';
+        var results = Array.isArray(data.results) ? data.results : [];
+        if (results.length > 1) {
+          var labels = results.map(function (r) { return String(r.label || '').toUpperCase(); });
+          var allSame = labels.every(function (l) { return l === labels[0]; });
+          comparisonSummary.hidden = false;
+          if (allSame) {
+            comparisonSummary.className = 'flex items-start gap-gutter-md p-gutter-md rounded-md bg-light-primary-container/60 text-light-on-primary-container border border-light-primary/30 text-pretty';
+            comparisonSummary.innerHTML =
+              '<span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">verified</span>' +
+              '<span class="font-body text-body-md">Kedua model <strong>sepakat</strong> memprediksi status ban: <strong>' + escapeHtml(labels[0]) + '</strong>.</span>';
+          } else {
+            comparisonSummary.className = 'flex items-start gap-gutter-md p-gutter-md rounded-md bg-warning-container text-on-warning-container border border-warning/30 text-pretty';
+            comparisonSummary.innerHTML =
+              '<span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">compare_arrows</span>' +
+              '<span class="font-body text-body-md">Terdapat <strong>perbedaan prediksi</strong> antar model (' +
+              escapeHtml(results.map(function (r) { return r.model + ': ' + String(r.label || '').toUpperCase(); }).join(' vs ')) +
+              '). Disarankan pemeriksaan fisik langsung pada ban.</span>';
+          }
+        } else {
+          comparisonSummary.hidden = true;
+        }
+
+        results.forEach(function (res) {
+          resultsContainer.appendChild(buildResultCard(res, data.filename));
+        });
+
+        hasilSection.hidden = false;
+        hasilSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // ------------------------------------------------------------- SUBMIT ANALISIS
+      btnAnalyze.addEventListener('click', function () {
+        if (!selectedFile) {
+          showError('Foto Belum Dipilih', 'Silakan unggah atau ambil foto tapak ban terlebih dahulu sebelum melakukan analisis.');
+          return;
+        }
+        hideError();
+
+        var mime = normalizeMime(selectedFile);
+        var uploadFile = selectedFile;
+        if (mime && selectedFile.type !== mime) {
+          uploadFile = new File([selectedFile], selectedFile.name, { type: mime });
+        }
+
+        var formData = new FormData();
+        formData.append('file', uploadFile);
+        formData.append('model', selectedModel);
+        formData.append('gradcam', gradcamEnabled ? 'true' : 'false');
+
+        var requestedGradcam = gradcamEnabled;
+        btnAnalyze.disabled = true;
+        analyzeIcon.textContent = 'progress_activity';
+        analyzeIcon.classList.add('icon-spin');
+        analyzeLabel.textContent = 'Memproses Citra...';
+
+        fetch('/api/predict', {
+          method: 'POST',
+          body: formData
+        })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (payload) {
+              if (!res.ok) {
+                var detail = payload && payload.detail ? payload.detail : 'Gagal memproses gambar.';
+                var err = new Error(detail);
+                err.status = res.status;
+                throw err;
+              }
+              return payload;
+            });
+          })
+          .then(function (data) {
+            lastGradcamRequested = requestedGradcam;
+            renderResults(data);
+          })
+          .catch(function (err) {
+            var title = err.status ? 'Gagal Menganalisis (HTTP ' + err.status + ')' : 'Gagal Terhubung ke Server';
+            var msg = err.message || 'Pastikan server FastAPI sedang berjalan dan coba kembali.';
+            showError(title, msg);
+          })
+          .finally(function () {
+            analyzeIcon.classList.remove('icon-spin');
+            analyzeIcon.textContent = 'biotech';
+            analyzeLabel.textContent = 'Analisis Kondisi Ban';
+            updateAnalyzeButtonState();
+          });
+      });
+
+      // ------------------------------------------------------------- RESET
+      btnReset.addEventListener('click', function () {
+        clearSelectedFile();
+        hideError();
+        resultsContainer.innerHTML = '';
+        comparisonSummary.hidden = true;
+        hasilSection.hidden = true;
+        document.getElementById('deteksi').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      updateAnalyzeButtonState();
+    })();
+  </script>
+</body>
+
+</html>
