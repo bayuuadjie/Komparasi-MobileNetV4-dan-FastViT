@@ -1007,16 +1007,16 @@
         var camPanelInner = hasCamImg
           ? '<img src="' + escapeHtml(res.gradcam) + '" alt="Visualisasi heatmap Grad-CAM pada tapak ban menggunakan ' + escapeHtml(res.model) + '" class="w-full h-64 object-contain bg-light-surface-bright rounded border border-light-outline-variant">'
           : '<div class="w-full h-64 flex flex-col items-center justify-center gap-gutter-xs rounded border border-dashed border-light-outline-variant bg-light-surface-bright text-center p-gutter-md">' +
-            '<span class="material-symbols-outlined text-headline-md text-light-outline" aria-hidden="true">visibility_off</span>' +
-            '<span class="font-body text-body-sm text-light-on-surface-variant">' +
-            (lastGradcamRequested ? 'Grad-CAM gagal dibuat untuk model ini.' : 'Visualisasi Grad-CAM dinonaktifkan saat analisis.') +
-            '</span></div>';
+          '<span class="material-symbols-outlined text-headline-md text-light-outline" aria-hidden="true">visibility_off</span>' +
+          '<span class="font-body text-body-sm text-light-on-surface-variant">' +
+          (lastGradcamRequested ? 'Grad-CAM gagal dibuat untuk model ini.' : 'Visualisasi Grad-CAM dinonaktifkan saat analisis.') +
+          '</span></div>';
 
         var downloadBtn = hasCamImg
           ? '<a href="' + escapeHtml(res.gradcam) + '" download="' + escapeHtml(downloadName) + '" ' +
-            'class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-sm">' +
-            '<span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>' +
-            '<span>Unduh</span></a>'
+          'class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-sm">' +
+          '<span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>' +
+          '<span>Unduh</span></a>'
           : '';
 
         var card = document.createElement('article');
@@ -1024,111 +1024,111 @@
         card.innerHTML =
           '<!-- Baris Atas: Badge Status + Skor Keyakinan -->' +
           '<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start pb-gutter-lg border-b border-light-outline-variant">' +
-            '<div class="md:col-span-5 flex flex-col gap-gutter-sm">' +
-              '<span class="font-label text-label-sm text-light-on-surface-variant uppercase">Status Kelayakan · ' + escapeHtml(res.model) + '</span>' +
-              '<div class="flex items-center gap-gutter-md">' +
-                '<span role="status" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full font-headline ' + badgeClass + '">' +
-                  '<span class="material-symbols-outlined text-headline-md" aria-hidden="true">' + badgeIcon + '</span>' +
-                  '<span class="text-headline-md">' + escapeHtml(String(res.label || '').toUpperCase()) + '</span>' +
-                '</span>' +
-              '</div>' +
-              '<p class="font-body text-body-sm text-light-on-surface-variant text-pretty">' + escapeHtml(res.advice || '') + '</p>' +
-            '</div>' +
+          '<div class="md:col-span-5 flex flex-col gap-gutter-sm">' +
+          '<span class="font-label text-label-sm text-light-on-surface-variant uppercase">Status Kelayakan · ' + escapeHtml(res.model) + '</span>' +
+          '<div class="flex items-center gap-gutter-md">' +
+          '<span role="status" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full font-headline ' + badgeClass + '">' +
+          '<span class="material-symbols-outlined text-headline-md" aria-hidden="true">' + badgeIcon + '</span>' +
+          '<span class="text-headline-md">' + escapeHtml(String(res.label || '').toUpperCase()) + '</span>' +
+          '</span>' +
+          '</div>' +
+          '<p class="font-body text-body-sm text-light-on-surface-variant text-pretty">' + escapeHtml(res.advice || '') + '</p>' +
+          '</div>' +
 
-            '<div class="md:col-span-7 flex flex-col gap-gutter-sm">' +
-              '<div class="flex items-baseline justify-between gap-gutter-md">' +
-                '<span class="font-label text-label-lg text-light-on-surface">Skor Keyakinan Model</span>' +
-                '<span class="font-mono text-headline-lg tabular-nums ' + confTextColor + '">' + confStr + '</span>' +
-              '</div>' +
-              '<div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="' + confRound + '" aria-valuemin="0" aria-valuemax="100" aria-label="Skor Keyakinan Model ' + escapeHtml(res.model) + '">' +
-                '<div class="h-full rounded-full transition-all duration-surface-enter ease-surface-enter ' + barColor + '" style="width: ' + Math.min(100, Math.max(0, confPct)).toFixed(1) + '%;"></div>' +
-              '</div>' +
-              '<div class="flex items-center justify-between font-mono text-body-sm text-light-on-surface-variant tabular-nums">' +
-                '<span>0%</span>' +
-                '<span>Ambang batas ragu: ' + thresholdPct + '%</span>' +
-                '<span>100%</span>' +
-              '</div>' +
-              probsHtml +
-            '</div>' +
+          '<div class="md:col-span-7 flex flex-col gap-gutter-sm">' +
+          '<div class="flex items-baseline justify-between gap-gutter-md">' +
+          '<span class="font-label text-label-lg text-light-on-surface">Skor Keyakinan Model</span>' +
+          '<span class="font-mono text-headline-lg tabular-nums ' + confTextColor + '">' + confStr + '</span>' +
+          '</div>' +
+          '<div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="' + confRound + '" aria-valuemin="0" aria-valuemax="100" aria-label="Skor Keyakinan Model ' + escapeHtml(res.model) + '">' +
+          '<div class="h-full rounded-full transition-all duration-surface-enter ease-surface-enter ' + barColor + '" style="width: ' + Math.min(100, Math.max(0, confPct)).toFixed(1) + '%;"></div>' +
+          '</div>' +
+          '<div class="flex items-center justify-between font-mono text-body-sm text-light-on-surface-variant tabular-nums">' +
+          '<span>0%</span>' +
+          '<span>Ambang batas ragu: ' + thresholdPct + '%</span>' +
+          '<span>100%</span>' +
+          '</div>' +
+          probsHtml +
+          '</div>' +
           '</div>' +
 
           (res.uncertain
             ? '<div role="alert" class="flex items-start gap-gutter-md p-gutter-lg rounded-md bg-warning-container text-on-warning-container border border-warning/30">' +
-                '<span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">warning</span>' +
-                '<span class="font-body text-body-md text-pretty">' +
-                  'Keyakinan model rendah (&lt; ' + thresholdPct + '%). Hasil ini bersifat ragu-ragu, disarankan pemeriksaan fisik manual atau ambil ulang foto dengan pencahayaan lebih baik.' +
-                '</span>' +
-              '</div>'
+            '<span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">warning</span>' +
+            '<span class="font-body text-body-md text-pretty">' +
+            'Keyakinan model rendah (&lt; ' + thresholdPct + '%). Hasil ini bersifat ragu-ragu, disarankan pemeriksaan fisik manual atau ambil ulang foto dengan pencahayaan lebih baik.' +
+            '</span>' +
+            '</div>'
             : '') +
 
           '<!-- Perbandingan Visual Citra -->' +
           '<div class="flex flex-col gap-gutter-md">' +
-            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">' +
-              '<div class="flex flex-col">' +
-                '<h3 class="font-headline text-title-md text-light-on-surface">Perbandingan Visual &amp; Interpretabilitas Grad-CAM</h3>' +
-                '<p class="font-body text-body-sm text-light-on-surface-variant">Area berwarna hangat menunjukkan bagian tapak ban yang paling memengaruhi prediksi model.</p>' +
-              '</div>' +
-              '<div class="mobile-tab-bar inline-flex sm:hidden rounded bg-light-surface-container-low p-gutter-xs border border-light-outline-variant self-start"' + (showDual ? '' : ' hidden') + '>' +
-                '<button type="button" data-view-tab="side" aria-pressed="true" class="view-tab-btn px-gutter-md py-gutter-xs rounded bg-light-surface-bright text-light-on-surface font-label text-label-sm shadow-sm">Berdampingan</button>' +
-                '<button type="button" data-view-tab="gradcam" aria-pressed="false" class="view-tab-btn px-gutter-md py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm">Grad-CAM</button>' +
-              '</div>' +
-            '</div>' +
+          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">' +
+          '<div class="flex flex-col">' +
+          '<h3 class="font-headline text-title-md text-light-on-surface">Perbandingan Visual &amp; Interpretabilitas Grad-CAM</h3>' +
+          '<p class="font-body text-body-sm text-light-on-surface-variant">Area berwarna hangat menunjukkan bagian tapak ban yang paling memengaruhi prediksi model.</p>' +
+          '</div>' +
+          '<div class="mobile-tab-bar inline-flex sm:hidden rounded bg-light-surface-container-low p-gutter-xs border border-light-outline-variant self-start"' + (showDual ? '' : ' hidden') + '>' +
+          '<button type="button" data-view-tab="side" aria-pressed="true" class="view-tab-btn px-gutter-md py-gutter-xs rounded bg-light-surface-bright text-light-on-surface font-label text-label-sm shadow-sm">Berdampingan</button>' +
+          '<button type="button" data-view-tab="gradcam" aria-pressed="false" class="view-tab-btn px-gutter-md py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm">Grad-CAM</button>' +
+          '</div>' +
+          '</div>' +
 
-            '<div class="gradcam-rerun-hint p-gutter-md rounded-md bg-light-tertiary-container text-light-on-tertiary-container border border-light-tertiary/30 font-body text-body-sm"' + (gradcamEnabled && !lastGradcamRequested ? '' : ' hidden') + '>' +
-              'Grad-CAM tidak dibuat pada analisis sebelumnya. Klik <strong>Analisis Kondisi Ban</strong> lagi untuk menghasilkan overlay heatmap.' +
-            '</div>' +
+          '<div class="gradcam-rerun-hint p-gutter-md rounded-md bg-light-tertiary-container text-light-on-tertiary-container border border-light-tertiary/30 font-body text-body-sm"' + (gradcamEnabled && !lastGradcamRequested ? '' : ' hidden') + '>' +
+          'Grad-CAM tidak dibuat pada analisis sebelumnya. Klik <strong>Analisis Kondisi Ban</strong> lagi untuk menghasilkan overlay heatmap.' +
+          '</div>' +
 
-            '<div class="visual-grid grid grid-cols-1 ' + (showDual ? 'sm:grid-cols-2' : '') + ' gap-gutter-lg">' +
-              '<figure class="panel-original flex sm:flex flex-col gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md">' +
-                '<figcaption class="flex items-center justify-between gap-gutter-sm">' +
-                  '<span class="font-label text-label-sm text-light-on-surface">Foto Asli (Praproses)</span>' +
-                  '<span class="font-mono text-body-sm text-light-on-surface-variant">Input ' + imgSize + '×' + imgSize + '</span>' +
-                '</figcaption>' +
-                '<img src="' + escapeHtml(res.input_image || '') + '" alt="Foto asli permukaan tapak ban setelah praproses ' + imgSize + '×' + imgSize + '" class="w-full h-64 object-contain bg-light-surface-bright rounded border border-light-outline-variant">' +
-              '</figure>' +
+          '<div class="visual-grid grid grid-cols-1 ' + (showDual ? 'sm:grid-cols-2' : '') + ' gap-gutter-lg">' +
+          '<figure class="panel-original flex sm:flex flex-col gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md">' +
+          '<figcaption class="flex items-center justify-between gap-gutter-sm">' +
+          '<span class="font-label text-label-sm text-light-on-surface">Foto Asli (Praproses)</span>' +
+          '<span class="font-mono text-body-sm text-light-on-surface-variant">Input ' + imgSize + '×' + imgSize + '</span>' +
+          '</figcaption>' +
+          '<img src="' + escapeHtml(res.input_image || '') + '" alt="Foto asli permukaan tapak ban setelah praproses ' + imgSize + '×' + imgSize + '" class="w-full h-64 object-contain bg-light-surface-bright rounded border border-light-outline-variant">' +
+          '</figure>' +
 
-              '<figure class="gradcam-panel flex flex-col gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md"' + (showDual ? '' : ' hidden') + '>' +
-                '<figcaption class="flex items-center justify-between gap-gutter-sm">' +
-                  '<span class="font-label text-label-sm text-light-on-surface">Overlay Grad-CAM</span>' +
-                  '<span class="flex items-center gap-gutter-sm">' +
-                    '<span class="font-mono text-body-sm text-light-primary">Aktivasi Alur/TWI</span>' +
-                    downloadBtn +
-                  '</span>' +
-                '</figcaption>' +
-                camPanelInner +
-              '</figure>' +
-            '</div>' +
+          '<figure class="gradcam-panel flex flex-col gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md"' + (showDual ? '' : ' hidden') + '>' +
+          '<figcaption class="flex items-center justify-between gap-gutter-sm">' +
+          '<span class="font-label text-label-sm text-light-on-surface">Overlay Grad-CAM</span>' +
+          '<span class="flex items-center gap-gutter-sm">' +
+          '<span class="font-mono text-body-sm text-light-primary">Aktivasi Alur/TWI</span>' +
+          downloadBtn +
+          '</span>' +
+          '</figcaption>' +
+          camPanelInner +
+          '</figure>' +
+          '</div>' +
 
-            '<div class="gradcam-legend flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant" data-has-cam="' + (hasCamImg ? 'true' : 'false') + '"' + (showDual && hasCamImg ? '' : ' hidden') + '>' +
-              '<span class="font-label text-label-sm text-light-on-surface">Skala Aktivasi Grad-CAM</span>' +
-              '<div class="flex items-center gap-gutter-md flex-1 max-w-md">' +
-                '<span class="font-body text-body-sm text-light-on-surface-variant shrink-0">Rendah</span>' +
-                '<div class="h-2.5 flex-1 rounded-full gradcam-legend-bar" role="img" aria-label="Gradasi warna aktivasi dari biru rendah ke merah tinggi"></div>' +
-                '<span class="font-body text-body-sm text-light-on-surface-variant shrink-0">Tinggi</span>' +
-              '</div>' +
-            '</div>' +
+          '<div class="gradcam-legend flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant" data-has-cam="' + (hasCamImg ? 'true' : 'false') + '"' + (showDual && hasCamImg ? '' : ' hidden') + '>' +
+          '<span class="font-label text-label-sm text-light-on-surface">Skala Aktivasi Grad-CAM</span>' +
+          '<div class="flex items-center gap-gutter-md flex-1 max-w-md">' +
+          '<span class="font-body text-body-sm text-light-on-surface-variant shrink-0">Rendah</span>' +
+          '<div class="h-2.5 flex-1 rounded-full gradcam-legend-bar" role="img" aria-label="Gradasi warna aktivasi dari biru rendah ke merah tinggi"></div>' +
+          '<span class="font-body text-body-sm text-light-on-surface-variant shrink-0">Tinggi</span>' +
+          '</div>' +
+          '</div>' +
           '</div>' +
 
           '<!-- Metadata Inferensi -->' +
           '<footer class="pt-gutter-lg border-t border-light-outline-variant flex flex-wrap items-center gap-x-gutter-xl gap-y-gutter-sm">' +
-            '<div class="flex items-center gap-gutter-xs">' +
-              '<span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">memory</span>' +
-              '<span class="font-body text-body-sm text-light-on-surface-variant">Model:</span>' +
-              '<span class="font-mono text-mono-md text-light-on-surface">' + escapeHtml(res.model) + '</span>' +
-              '<span class="font-mono text-body-sm text-light-on-surface-variant">(' + escapeHtml(res.params_m) + 'M param)</span>' +
-            '</div>' +
-            '<div class="flex items-center gap-gutter-xs">' +
-              '<span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">timer</span>' +
-              '<span class="font-body text-body-sm text-light-on-surface-variant">Inferensi:</span>' +
-              '<span class="font-mono text-mono-md text-light-on-surface tabular-nums">' + escapeHtml(res.inference_ms) + ' ms</span>' +
-            '</div>' +
-            (res.gradcam_ms != null
-              ? '<div class="flex items-center gap-gutter-xs">' +
-                  '<span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">gradient</span>' +
-                  '<span class="font-body text-body-sm text-light-on-surface-variant">Grad-CAM:</span>' +
-                  '<span class="font-mono text-mono-md text-light-on-surface tabular-nums">' + escapeHtml(res.gradcam_ms) + ' ms</span>' +
-                '</div>'
-              : '') +
+          '<div class="flex items-center gap-gutter-xs">' +
+          '<span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">memory</span>' +
+          '<span class="font-body text-body-sm text-light-on-surface-variant">Model:</span>' +
+          '<span class="font-mono text-mono-md text-light-on-surface">' + escapeHtml(res.model) + '</span>' +
+          '<span class="font-mono text-body-sm text-light-on-surface-variant">(' + escapeHtml(res.params_m) + 'M param)</span>' +
+          '</div>' +
+          '<div class="flex items-center gap-gutter-xs">' +
+          '<span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">timer</span>' +
+          '<span class="font-body text-body-sm text-light-on-surface-variant">Inferensi:</span>' +
+          '<span class="font-mono text-mono-md text-light-on-surface tabular-nums">' + escapeHtml(res.inference_ms) + ' ms</span>' +
+          '</div>' +
+          (res.gradcam_ms != null
+            ? '<div class="flex items-center gap-gutter-xs">' +
+            '<span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">gradient</span>' +
+            '<span class="font-body text-body-sm text-light-on-surface-variant">Grad-CAM:</span>' +
+            '<span class="font-mono text-mono-md text-light-on-surface tabular-nums">' + escapeHtml(res.gradcam_ms) + ' ms</span>' +
+            '</div>'
+            : '') +
           '</footer>';
 
         // Tab mobile per kartu
